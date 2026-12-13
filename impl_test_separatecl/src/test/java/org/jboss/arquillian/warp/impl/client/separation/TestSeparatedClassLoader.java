@@ -35,7 +35,6 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mockito;
 import org.mockito.invocation.InvocationOnMock;
 import org.mockito.stubbing.Answer;
-import org.objenesis.ObjenesisStd;
 
 @ExtendWith(SeparatedClassloaderExtension.class)
 public class TestSeparatedClassLoader {
@@ -46,15 +45,14 @@ public class TestSeparatedClassLoader {
             ClassLoaderUtils.class);
 
         JavaArchive mockitoJar = ShrinkWrapUtils.getJavaArchiveFromClass(Mockito.class);
-        // Add mockito dependencies "bytebuddy", "bytebuddy-agent" and "objenesis";
+        // Add mockito dependencies "bytebuddy" and "bytebuddy-agent",
         // otherwise "ClassNotFoundException" will be thrown when executing the test.
         JavaArchive bytebuddyJar = ShrinkWrapUtils.getJavaArchiveFromClass(ClassInjector.class);
         JavaArchive bytebuddyAgentJar = ShrinkWrapUtils.getJavaArchiveFromClass(Installer.class);
-        JavaArchive objenesisJar = ShrinkWrapUtils.getJavaArchiveFromClass(ObjenesisStd.class);
 
         JavaArchive junit = ShrinkWrapUtils.getJavaArchiveFromClass(Assertions.class);
 
-        return new JavaArchive[] {archive, mockitoJar, bytebuddyJar, bytebuddyAgentJar, objenesisJar, junit};
+        return new JavaArchive[] {archive, mockitoJar, bytebuddyJar, bytebuddyAgentJar, junit};
     }
 
     @Test
